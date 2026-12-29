@@ -1,0 +1,31 @@
+# Gitee Go 流水线：push 后依次执行安装、测试、类型检查、构建
+# 门禁原则：测试红不合并，类型红不部署
+version: '1.0'
+workflows:
+  - name: verify
+    label: 实验五 CI 门禁
+    steps:
+      - name: install
+        image: node:22
+        commands:
+          - corepack enable
+          - corepack prepare pnpm@10.28.0 --activate
+          - pnpm install --frozen-lockfile
+      - name: test
+        image: node:22
+        commands:
+          - corepack enable
+          - corepack prepare pnpm@10.28.0 --activate
+          - pnpm test
+      - name: typecheck
+        image: node:22
+        commands:
+          - corepack enable
+          - corepack prepare pnpm@10.28.0 --activate
+          - pnpm typecheck
+      - name: build
+        image: node:22
+        commands:
+          - corepack enable
+          - corepack prepare pnpm@10.28.0 --activate
+          - pnpm build
